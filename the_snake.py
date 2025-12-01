@@ -1,5 +1,5 @@
-from random import choice, randint
 import pygame
+from random import choice, randint
 
 # Константы размера поля
 SCREEN_WIDTH, SCREEN_HEIGHT = 640, 480
@@ -33,7 +33,7 @@ clock = pygame.time.Clock()
 class GameObject:
     """
     Базовый класс для игровых объектов.
-    Хранит позицию и цвет. Метод draw переопределяется в дочерних классах
+    Хранит позицию и цвет. Метод draw переопределяется в дочерних классах.
     """
 
     def __init__(self, color=BOARD_BACKGROUND_COLOR):
@@ -103,15 +103,12 @@ class Snake(GameObject):
 
         new_position = (new_x, new_y)
 
-        # Столкновение с собой
         if new_position in self.positions[2:]:
             self.reset()
             return
 
-        # Добавить новую голову
         self.positions.insert(0, new_position)
 
-        # Удалить хвост, если змейка не растёт
         if len(self.positions) > self.length:
             self.last = self.positions.pop()
         else:
@@ -119,12 +116,10 @@ class Snake(GameObject):
 
     def draw(self):
         """Рисует змейку. Стирает хвост, если нужно."""
-        # Стираем хвост
         if self.last:
             last_rect = pygame.Rect(self.last, (GRID_SIZE, GRID_SIZE))
             pygame.draw.rect(screen, BOARD_BACKGROUND_COLOR, last_rect)
 
-        # Рисуем сегменты змейки
         for pos in self.positions:
             rect = pygame.Rect(pos, (GRID_SIZE, GRID_SIZE))
             pygame.draw.rect(screen, self.body_color, rect)
@@ -147,7 +142,6 @@ def handle_keys(game_object):
         if event.type == pygame.QUIT:
             pygame.quit()
             raise SystemExit
-
         elif event.type == pygame.KEYDOWN:
             if event.key == pygame.K_UP and game_object.direction != DOWN:
                 game_object.next_direction = UP
@@ -175,7 +169,6 @@ def main():
         snake.update_direction()
         snake.move()
 
-        # Проверка поедания яблока
         if snake.get_head_position() == apple.position:
             snake.length += 1
             apple.randomize_position()
@@ -186,6 +179,5 @@ def main():
         pygame.display.update()
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     main()
-    
